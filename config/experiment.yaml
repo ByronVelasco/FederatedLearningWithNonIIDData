@@ -1,0 +1,21 @@
+datasets:
+  - kidney
+  - smoking
+
+architectures:
+  - compact_mlp
+  - deep_mlp
+
+paradigms:
+  - cfl
+  - hfl
+  - sdfl
+  - dfl
+
+strategies:
+  - fedavg
+  - fedprox
+  - fednova
+
+seeds:
+  - 42

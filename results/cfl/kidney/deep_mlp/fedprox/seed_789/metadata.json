@@ -1,0 +1,7 @@
+{
+    "paradigm": "cfl",
+    "dataset": "kidney",
+    "architecture": "deep_mlp",
+    "strategy": "fedprox",
+    "seed": 789
+}

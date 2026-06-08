@@ -1,0 +1,7 @@
+{
+    "paradigm": "sdfl",
+    "dataset": "kidney",
+    "architecture": "compact_mlp",
+    "strategy": "fedavg",
+    "seed": 123
+}

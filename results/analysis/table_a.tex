@@ -1,0 +1,72 @@
+\begin{table*}[t]
+\centering
+\caption{Impact of non-IID federated learning relative to centralized training. Results are reported as mean $\pm$ standard deviation across architectures, aggregation strategies, and random seeds. Statistical significance was assessed using Holm-corrected Wilcoxon signed-rank tests.}
+\label{tab:baseline_comparison}
+\begin{tabular}{llcccccc}
+\hline
+Dataset & Paradigm & Recall & F$_2$-score & $\Delta$ Recall & $\Delta$ F$_2$ & vs. Centralized \\
+\hline
+
+Kidney
+& CFL
+& 0.4296 $\pm$ 0.1533
+& 0.3425 $\pm$ 0.0692
+& -0.0969 $\pm$ 0.2431
+& -0.0463 $\pm$ 0.1107
+& Not Significant \\
+
+& SDFL
+& \textbf{0.4505 $\pm$ 0.1480}
+& \textbf{0.3537 $\pm$ 0.0676}
+& \textbf{-0.0759 $\pm$ 0.2244}
+& \textbf{-0.0351 $\pm$ 0.1013}
+& Not Significant \\
+
+& HFL
+& 0.3441 $\pm$ 0.0685
+& 0.2993 $\pm$ 0.0430
+& -0.1823 $\pm$ 0.1825
+& -0.0894 $\pm$ 0.0884
+& Significant \\
+
+& DFL
+& 0.3155 $\pm$ 0.0675
+& 0.2808 $\pm$ 0.0449
+& -0.2109 $\pm$ 0.1838
+& -0.1080 $\pm$ 0.0889
+& Significant \\
+
+\hline
+
+Smoking
+& CFL
+& 0.7595 $\pm$ 0.2270
+& 0.6962 $\pm$ 0.1923
+& -0.1336 $\pm$ 0.2275
+& -0.1147 $\pm$ 0.1921
+& Significant \\
+
+& SDFL
+& 0.7718 $\pm$ 0.2283
+& 0.7041 $\pm$ 0.1927
+& -0.1214 $\pm$ 0.2289
+& -0.1068 $\pm$ 0.1926
+& Significant \\
+
+& DFL
+& 0.8431 $\pm$ 0.0230
+& 0.7833 $\pm$ 0.0140
+& -0.0501 $\pm$ 0.0267
+& -0.0276 $\pm$ 0.0157
+& Significant \\
+
+& HFL
+& \textbf{0.8460 $\pm$ 0.0251}
+& \textbf{0.7852 $\pm$ 0.0145}
+& \textbf{-0.0471 $\pm$ 0.0285}
+& \textbf{-0.0257 $\pm$ 0.0162}
+& Significant \\
+
+\hline
+\end{tabular}
+\end{table*}

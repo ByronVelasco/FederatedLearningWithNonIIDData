@@ -1,0 +1,7 @@
+{
+    "paradigm": "hfl",
+    "dataset": "kidney",
+    "architecture": "compact_mlp",
+    "strategy": "fedprox",
+    "seed": 999
+}

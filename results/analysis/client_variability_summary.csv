@@ -1,0 +1,9 @@
+dataset,paradigm,client_variability
+kidney,cfl,0.1133 ± 0.0284
+kidney,dfl,0.068 ± 0.0138
+kidney,hfl,0.0998 ± 0.0212
+kidney,sdfl,0.1308 ± 0.0468
+smoking,cfl,0.146 ± 0.077
+smoking,dfl,0.1218 ± 0.0284
+smoking,hfl,0.1029 ± 0.0208
+smoking,sdfl,0.1363 ± 0.0903

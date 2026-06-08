@@ -1,0 +1,12 @@
+Dataset: smoking
+Blocks: 20
+Friedman statistic: 48.780000
+p-value: 1.452990e-10
+Kendall's W: 0.813000
+
+Dataset: kidney
+Blocks: 20
+Friedman statistic: 41.381910
+p-value: 5.426455e-09
+Kendall's W: 0.689698
+

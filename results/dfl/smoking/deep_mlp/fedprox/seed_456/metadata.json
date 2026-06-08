@@ -1,0 +1,7 @@
+{
+    "paradigm": "dfl",
+    "dataset": "smoking",
+    "architecture": "deep_mlp",
+    "strategy": "fedprox",
+    "seed": 456
+}

@@ -1,0 +1,7 @@
+{
+    "paradigm": "hfl",
+    "dataset": "kidney",
+    "architecture": "deep_mlp",
+    "strategy": "fedavg",
+    "seed": 42
+}

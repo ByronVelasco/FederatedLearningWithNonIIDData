@@ -1,0 +1,35 @@
+# Smoking Dataset
+
+smoking:
+
+  dataset_name: "Smoking"
+
+  file_path: "data/raw/smoking/smoking.csv"
+
+  target_column: "smoking"
+
+  task: "binary"
+
+# Kidney Dataset
+
+kidney:
+
+  dataset_name: "Kidney"
+
+  file_path: "data/raw/kidney/kidney.csv"
+
+  target_column: "Target"
+
+  task: "binary"
+
+  target_mapping:
+
+    No_Disease: 0
+
+    Low_Risk: 1
+
+    Moderate_Risk: 1
+
+    High_Risk: 1
+
+    Severe_Disease: 1

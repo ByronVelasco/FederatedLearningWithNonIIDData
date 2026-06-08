@@ -1,0 +1,7 @@
+{
+    "paradigm": "sdfl",
+    "dataset": "smoking",
+    "architecture": "deep_mlp",
+    "strategy": "fednova",
+    "seed": 42
+}

@@ -1,0 +1,52 @@
+architectures:
+
+  compact_mlp:
+
+    hidden_layers:
+      - 128
+      - 64
+
+    activation: relu
+
+    output_activation: sigmoid
+
+    dropout: 0.2
+
+  deep_mlp:
+
+    hidden_layers:
+      - 256
+      - 128
+      - 64
+
+    activation: relu
+
+    output_activation: sigmoid
+
+    dropout: 0.3
+
+experiment:
+
+  architecture: compact_mlp
+
+training:
+
+  optimizer: adam
+
+  learning_rate: 0.001
+
+  batch_size: 256
+
+  local_epochs: 5
+
+  communication_rounds: 10
+
+  use_class_weights: true
+
+federated:
+
+  strategy: fedprox
+
+  communication_rounds: 10
+
+  fedprox_mu: 0.01

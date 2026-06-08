@@ -1,0 +1,7 @@
+{
+    "paradigm": "hfl",
+    "dataset": "smoking",
+    "architecture": "compact_mlp",
+    "strategy": "fedavg",
+    "seed": 789
+}

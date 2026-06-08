@@ -1,0 +1,7 @@
+{
+    "paradigm": "cfl",
+    "dataset": "smoking",
+    "architecture": "deep_mlp",
+    "strategy": "fedavg",
+    "seed": 999
+}
