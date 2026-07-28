@@ -1,9 +1,4 @@
-import numpy as np
-
-from src.metrics.classification_metrics import (
-    evaluate_binary_classifier
-)
-
+from src.metrics.classification_metrics import evaluate_binary_classifier
 
 class CentralizedTrainer:
 
@@ -16,9 +11,10 @@ class CentralizedTrainer:
         model,
         batch_size,
         epochs,
-        class_weights=None,
-        verbose=0
+        class_weights = None,
+        verbose = 0
     ):
+        
         self.model = model
         self.batch_size = batch_size
         self.epochs = epochs
@@ -27,11 +23,13 @@ class CentralizedTrainer:
         self.metrics = None
         self.history = None
 
+
     def train(
         self,
         X_train,
         y_train
     ):
+        
         self.history = self.model.fit(
             X_train,
             y_train,
@@ -40,6 +38,7 @@ class CentralizedTrainer:
             class_weight=self.class_weights,
             verbose=self.verbose
         )
+        
 
     def evaluate(
         self,
@@ -47,26 +46,20 @@ class CentralizedTrainer:
         y_test
     ):
 
-        y_prob = self.model.predict(
-            X_test,
-            verbose=0
-        )
-
+        y_prob = self.model.predict(X_test, verbose=0)
         y_prob = y_prob.flatten()
+        y_pred = (y_prob >= 0.5).astype(int)
 
-        y_pred = (
-            y_prob >= 0.5
-        ).astype(int)
-
-        metrics = (
-            evaluate_binary_classifier(
-                y_true=y_test,
-                y_pred=y_pred,
-                y_prob=y_prob
-            )
+        metrics = evaluate_binary_classifier(
+            y_true=y_test,
+            y_pred=y_pred,
+            y_prob=y_prob
         )
+        
         self.metrics = metrics
+        
         return metrics
+    
     
     def get_history(self):
 

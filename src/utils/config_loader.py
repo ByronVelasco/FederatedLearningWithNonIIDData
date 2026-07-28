@@ -1,9 +1,7 @@
 import yaml
-
 from src.utils.paths import CONFIG_DIR
 
 EXPERIMENT_CONFIG_PATH = CONFIG_DIR / "experiment.yaml"
-
 
 def load_experiment_config():
     

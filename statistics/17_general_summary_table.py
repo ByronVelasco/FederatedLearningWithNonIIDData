@@ -1,22 +1,17 @@
 from pathlib import Path
-
 import pandas as pd
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # FILTER
-# ============================================================
+##############################################################
 
 df = df[
     (df["architecture"] == "deep_mlp")
@@ -24,9 +19,9 @@ df = df[
     (df["aggregation"] == "fedavg")
 ].copy()
 
-# ============================================================
+##############################################################
 # SUMMARY
-# ============================================================
+##############################################################
 
 summary = (
     df
@@ -52,9 +47,9 @@ summary = (
     .reset_index()
 )
 
-# ============================================================
+##############################################################
 # FORMAT
-# ============================================================
+##############################################################
 
 for metric in [
     "roc_auc",
@@ -88,9 +83,9 @@ for metric in [
             + summary[f"{metric}_std"].round(4).astype(str)
         )
 
-# ============================================================
+##############################################################
 # FINAL TABLE
-# ============================================================
+##############################################################
 
 final_table = summary[
     [
@@ -105,24 +100,13 @@ final_table = summary[
 ]
 
 print("\nDEEP_MLP + FEDAVG SUMMARY\n")
-
 print(final_table)
 
-# optional save
+##############################################################
+# Optional save
+##############################################################
 
-output_dir = (
-    Path("results")
-    / "analysis"
-)
-
-output_dir.mkdir(exist_ok=True)
-
-final_table.to_csv(
-    output_dir / "deep_mlp_fedavg_summary.csv",
-    index=False
-)
-
-final_table.to_excel(
-    output_dir / "deep_mlp_fedavg_summary.xlsx",
-    index=False
-)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
+final_table.to_csv(output_dir / "deep_mlp_fedavg_summary.csv", index = False)
+final_table.to_excel(output_dir / "deep_mlp_fedavg_summary.xlsx", index = False)

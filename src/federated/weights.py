@@ -1,7 +1,6 @@
 import numpy as np
 from tensorflow.keras.models import clone_model
 
-
 def get_model_weights(model):
 
     """
@@ -33,12 +32,7 @@ def copy_model(
     """
 
     copied_model = clone_model(model)
-    copied_model.build(
-        model.input_shape
-    )
-
-    copied_model.set_weights(
-        model.get_weights()
-    )
+    copied_model.build(model.input_shape)
+    copied_model.set_weights(model.get_weights())
 
     return copied_model

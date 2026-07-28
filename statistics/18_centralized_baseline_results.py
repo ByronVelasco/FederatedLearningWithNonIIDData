@@ -1,22 +1,17 @@
 from pathlib import Path
-
 import pandas as pd
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # KEEP CENTRALIZED METRICS ONLY
-# ============================================================
+##############################################################
 
 centralized = (
     df[
@@ -34,9 +29,9 @@ centralized = (
     .drop_duplicates()
 )
 
-# ============================================================
+##############################################################
 # SUMMARY
-# ============================================================
+##############################################################
 
 summary = (
     centralized
@@ -92,9 +87,9 @@ summary = (
     .reset_index()
 )
 
-# ============================================================
+##############################################################
 # FORMAT
-# ============================================================
+##############################################################
 
 summary["roc_auc"] = (
     summary["roc_auc_mean"].round(4).astype(str)
@@ -126,9 +121,9 @@ summary["balanced_accuracy"] = (
     + summary["ba_std"].round(4).astype(str)
 )
 
-# ============================================================
+##############################################################
 # FINAL TABLE
-# ============================================================
+##############################################################
 
 final_table = summary[
     [
@@ -145,27 +140,11 @@ final_table = summary[
 print("\nCENTRALIZED BASELINE SUMMARY\n")
 print(final_table)
 
-# ============================================================
+##############################################################
 # SAVE
-# ============================================================
+##############################################################
 
-output_dir = (
-    Path("results")
-    / "analysis"
-)
-
-output_dir.mkdir(
-    exist_ok=True
-)
-
-final_table.to_csv(
-    output_dir /
-    "centralized_baseline_summary.csv",
-    index=False
-)
-
-final_table.to_excel(
-    output_dir /
-    "centralized_baseline_summary.xlsx",
-    index=False
-)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
+final_table.to_csv(output_dir / "centralized_baseline_summary.csv", index = False)
+final_table.to_excel(output_dir / "centralized_baseline_summary.xlsx", index = False)

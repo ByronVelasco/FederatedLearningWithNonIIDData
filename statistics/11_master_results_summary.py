@@ -1,22 +1,17 @@
 from pathlib import Path
-
 import pandas as pd
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # SUMMARY STATISTICS
-# ============================================================
+##############################################################
 
 summary = (
     df
@@ -39,9 +34,9 @@ summary = (
     .reset_index()
 )
 
-# ============================================================
+##############################################################
 # FORMAT COLUMNS
-# ============================================================
+##############################################################
 
 summary["recall"] = (
     summary["mean_recall"].round(4).astype(str)
@@ -67,9 +62,9 @@ summary["delta_f2_score"] = (
     + summary["std_delta_f2"].round(4).astype(str)
 )
 
-# ============================================================
+##############################################################
 # ADD SIGNIFICANCE RESULTS
-# ============================================================
+##############################################################
 
 significance_map = {
     ("smoking", "cfl"): "Significant",
@@ -90,9 +85,9 @@ summary["vs_centralized"] = summary.apply(
     axis=1
 )
 
-# ============================================================
+##############################################################
 # FINAL TABLE
-# ============================================================
+##############################################################
 
 final_table = summary[
     [
@@ -106,47 +101,25 @@ final_table = summary[
     ]
 ]
 
-# ============================================================
+##############################################################
 # SAVE
-# ============================================================
+##############################################################
 
-output_dir = (
-    Path("results")
-    / "analysis"
-)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
+final_table.to_csv(output_dir / "master_results_summary.csv", index = False)
+final_table.to_excel(output_dir / "master_results_summary.xlsx", index = False)
 
-output_dir.mkdir(exist_ok=True)
-
-final_table.to_csv(
-    output_dir / "master_results_summary.csv",
-    index=False
-)
-
-final_table.to_excel(
-    output_dir / "master_results_summary.xlsx",
-    index=False
-)
-
-# ============================================================
+##############################################################
 # OPTIONAL LATEX TABLE
-# ============================================================
+##############################################################
 
-with open(
-    output_dir / "master_results_summary.tex",
-    "w"
-) as f:
-
-    f.write(
-        final_table.to_latex(
-            index=False,
-            escape=False
-        )
-    )
+with open(output_dir / "master_results_summary.tex", "w") as f:
+    f.write(final_table.to_latex(index = False, escape = False))
 
 # ============================================================
 # DISPLAY
 # ============================================================
 
 print("\nMASTER RESULTS SUMMARY\n")
-
 print(final_table)

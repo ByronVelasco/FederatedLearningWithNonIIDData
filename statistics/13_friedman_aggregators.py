@@ -1,42 +1,30 @@
 from pathlib import Path
-
 import pandas as pd
-
 from scipy.stats import friedmanchisquare
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # ONLY PARADIGMS WITH ALL AGGREGATORS
-# ============================================================
+##############################################################
 
-df = df[
-    df["paradigm"].isin(
-        ["cfl", "sdfl", "hfl"]
-    )
-].copy()
+df = df[df["paradigm"].isin(["cfl", "sdfl", "hfl"])].copy()
 
-# ============================================================
+##############################################################
 # RESULTS
-# ============================================================
+##############################################################
 
 all_results = []
 
 for dataset_name in ["smoking", "kidney"]:
 
-    dataset_df = df[
-        df["dataset"] == dataset_name
-    ]
+    dataset_df = df[df["dataset"] == dataset_name]
 
     pivot = (
         dataset_df
@@ -63,12 +51,8 @@ for dataset_name in ["smoking", "kidney"]:
     )
 
     n_blocks = len(pivot)
-
     k = 3
-
-    kendalls_w = statistic / (
-        n_blocks * (k - 1)
-    )
+    kendalls_w = statistic / (n_blocks * (k - 1))
 
     all_results.append(
         {
@@ -80,8 +64,6 @@ for dataset_name in ["smoking", "kidney"]:
         }
     )
 
-results = pd.DataFrame(
-    all_results
-)
+results = pd.DataFrame(all_results)
 
 print(results)

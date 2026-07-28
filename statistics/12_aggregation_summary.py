@@ -1,32 +1,23 @@
 from pathlib import Path
-
 import pandas as pd
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # KEEP ONLY PARADIGMS WITH ALL AGGREGATORS
-# ============================================================
+##############################################################
 
-df = df[
-    df["paradigm"].isin(
-        ["cfl", "sdfl", "hfl"]
-    )
-].copy()
+df = df[df["paradigm"].isin(["cfl", "sdfl", "hfl"])].copy()
 
-# ============================================================
+##############################################################
 # AGGREGATION SUMMARY
-# ============================================================
+##############################################################
 
 summary = (
     df
@@ -45,9 +36,9 @@ summary = (
     .reset_index()
 )
 
-# ============================================================
+##############################################################
 # FORMAT RESULTS
-# ============================================================
+##############################################################
 
 summary["recall"] = (
     summary["mean_recall"]
@@ -69,9 +60,9 @@ summary["f2_score"] = (
     .astype(str)
 )
 
-# ============================================================
+##############################################################
 # FINAL TABLE
-# ============================================================
+##############################################################
 
 final_table = summary[
     [
@@ -83,45 +74,21 @@ final_table = summary[
     ]
 ]
 
-# ============================================================
+##############################################################
 # SAVE
-# ============================================================
+##############################################################
 
-output_dir = (
-    Path("results")
-    / "analysis"
-)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
+final_table.to_csv(output_dir / "aggregation_summary.csv", index = False)
+final_table.to_excel(output_dir / "aggregation_summary.xlsx", index = False)
 
-output_dir.mkdir(
-    exist_ok=True
-)
-
-final_table.to_csv(
-    output_dir / "aggregation_summary.csv",
-    index=False
-)
-
-final_table.to_excel(
-    output_dir / "aggregation_summary.xlsx",
-    index=False
-)
-
-with open(
-    output_dir / "aggregation_summary.tex",
-    "w"
-) as f:
-
-    f.write(
-        final_table.to_latex(
-            index=False,
-            escape=False
-        )
-    )
+with open(output_dir / "aggregation_summary.tex", "w") as f:
+    f.write(final_table.to_latex(index = False, escape = False))
 
 # ============================================================
 # DISPLAY
 # ============================================================
 
 print("\nAggregation Summary\n")
-
 print(final_table)

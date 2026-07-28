@@ -1,12 +1,11 @@
 from pathlib import Path
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ============================================================
+##############################################################
 # LOAD TABLE
-# ============================================================
+##############################################################
 
 data = [
     ["kidney", "cfl", 0.1133, 0.0284],
@@ -29,9 +28,9 @@ df = pd.DataFrame(
     ]
 )
 
-# ============================================================
+##############################################################
 # SETTINGS
-# ============================================================
+##############################################################
 
 paradigm_order = [
     "cfl",
@@ -45,9 +44,9 @@ dataset_order = [
     "smoking"
 ]
 
-# ============================================================
+##############################################################
 # FIGURE
-# ============================================================
+##############################################################
 
 fig, axes = plt.subplots(
     1,
@@ -80,10 +79,7 @@ for ax, dataset in zip(axes, dataset_order):
     )
 
     ax.set_title(dataset.capitalize())
-
-    ax.set_ylabel(
-        "Client Recall Variability"
-    )
+    ax.set_ylabel("Client Recall Variability")
 
     ax.grid(
         axis="y",
@@ -91,29 +87,20 @@ for ax, dataset in zip(axes, dataset_order):
         alpha=0.4
     )
 
-# ============================================================
+##############################################################
 # LAYOUT
-# ============================================================
+##############################################################
 
-fig.suptitle(
-    "Inter-client Recall Variability at Final Communication Round",
-    fontsize=12
-)
+fig.suptitle("Inter-client Recall Variability at Final Communication Round", fontsize=12)
 
 plt.tight_layout()
 
-# ============================================================
+##############################################################
 # SAVE
-# ============================================================
+##############################################################
 
-output_dir = (
-    Path("results")
-    / "analysis"
-)
-
-output_dir.mkdir(
-    exist_ok=True
-)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
 
 plt.savefig(
     output_dir /

@@ -1,35 +1,25 @@
 from pathlib import Path
-
 import pandas as pd
-
 from scipy.stats import wilcoxon
 from statsmodels.stats.multitest import multipletests
 
-# ============================================================
+##############################################################
 # LOAD DATA
-# ============================================================
+##############################################################
 
-DATA_PATH = (
-    Path("results")
-    / "analysis_data"
-    / "master_final_results.csv"
-)
+DATA_PATH = Path("results") / "analysis_data" / "master_final_results.csv"
 
 df = pd.read_csv(DATA_PATH)
 
-# ============================================================
+##############################################################
 # BALANCED DESIGN
-# ============================================================
+##############################################################
 
-df = df[
-    df["aggregation"].isin(
-        ["fedavg", "fedprox"]
-    )
-].copy()
+df = df[df["aggregation"].isin(["fedavg", "fedprox"])].copy()
 
-# ============================================================
+##############################################################
 # PAIRS
-# ============================================================
+##############################################################
 
 pairs = [
     ("cfl", "sdfl"),
@@ -40,34 +30,31 @@ pairs = [
     ("dfl", "hfl"),
 ]
 
-# ============================================================
+##############################################################
 # RESULTS
-# ============================================================
+##############################################################
 
 all_results = []
 
 for dataset_name in ["smoking", "kidney"]:
 
-    dataset_df = df[
-        df["dataset"] == dataset_name
-    ].copy()
+    dataset_df = df[df["dataset"] == dataset_name].copy()
 
     pivot = (
         dataset_df
         .pivot_table(
-            index=[
+            index = [
                 "architecture",
                 "aggregation",
                 "seed"
             ],
-            columns="paradigm",
-            values="recall"
+            columns = "paradigm",
+            values = "recall"
         )
         .dropna()
     )
 
     p_values = []
-
     temporary_results = []
 
     for p1, p2 in pairs:
@@ -75,7 +62,7 @@ for dataset_name in ["smoking", "kidney"]:
         stat, p = wilcoxon(
             pivot[p1],
             pivot[p2],
-            alternative="two-sided"
+            alternative = "two-sided"
         )
 
         p_values.append(p)
@@ -89,49 +76,29 @@ for dataset_name in ["smoking", "kidney"]:
             }
         )
 
-    # ========================================================
+    ##############################################################
     # HOLM CORRECTION
-    # ========================================================
+    ##############################################################
 
     reject, corrected_p, _, _ = multipletests(
         p_values,
-        alpha=0.05,
-        method="holm"
+        alpha = 0.05,
+        method = "holm"
     )
 
     for i in range(len(temporary_results)):
-
         temporary_results[i]["holm_p_value"] = corrected_p[i]
-
         temporary_results[i]["significant"] = reject[i]
 
-    all_results.extend(
-        temporary_results
-    )
+    all_results.extend(temporary_results)
 
-# ============================================================
+##############################################################
 # SAVE
-# ============================================================
+##############################################################
 
-results = pd.DataFrame(
-    all_results
-)
-
-output_dir = (
-    Path("results")
-    / "analysis"
-)
-
-output_dir.mkdir(
-    exist_ok=True
-)
-
-results.to_csv(
-    output_dir
-    / "wilcoxon_posthoc_recall.csv",
-    index=False
-)
-
+results = pd.DataFrame(all_results)
+output_dir = Path("results") / "analysis"
+output_dir.mkdir(exist_ok = True)
+results.to_csv(output_dir / "wilcoxon_posthoc_recall.csv", index = False)
 print("\nPost-hoc Wilcoxon Results\n")
-
 print(results)
